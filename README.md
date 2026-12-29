@@ -40,6 +40,20 @@ For uncollided radiation passing through a uniform slab of thickness $x$ ($\text
 * **Install packages:**
   ```bash
   pip install numpy matplotlib
+  ```
+* **Run the simulator:**
+  ```bash
+  python mc_shielding.py
+  ```
+* **Example interactive inputs:**
+  ```text
+  Available materials: lead, concrete, water, aluminum
+  Enter material name: concrete
+  Enter custom mu (cm^-1) or press Enter to use default:
+  Enter minimum thickness (cm): 0
+  Enter maximum thickness (cm): 15
+  Enter number of thickness steps: 25
+  ```
 ## 4. Results and Output
 The script generates two separate `plt` figures:
 1. **Transmission (`label`, μ = ... cm⁻¹):** Plots the Monte Carlo transmitted fraction $p$ with vertical error bars ($\pm \text{SE}$), the smooth analytical curve $e^{-\mu x}$, and a vertical dashed line at $\text{HVL}$.
@@ -47,6 +61,13 @@ The script generates two separate `plt` figures:
 
 - Example check: for `concrete` ($\mu = 0.18\text{ cm}^{-1}$), $\text{HVL} = \ln(2)/0.18 \approx 3.85\text{ cm}$.
 - Example check: for `lead` ($\mu = 1.24\text{ cm}^{-1}$), $\text{HVL} = \ln(2)/1.24 \approx 0.56\text{ cm}$.
+
+
+### Execution Screenshots
+<img width="1094" height="370" alt="inputs" src="https://github.com/user-attachments/assets/3f78763c-827d-491b-8be2-73f9e1c81dcc" />
+<img width="1588" height="1004" alt="transmission" src="https://github.com/user-attachments/assets/6ae247e4-d0af-4750-b4ed-f98f353ee826" />
+<img width="1596" height="996" alt="attenuation breakdown" src="https://github.com/user-attachments/assets/df17502f-af02-4341-a87e-789a5a46e8ee" />
+
 
 ---
 
