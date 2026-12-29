@@ -33,6 +33,8 @@
 
 ## 4. Key Conversation Records
 1. **Me:** explain this entire porject to me so i understand what im actually doing but not in a python sense, i get exponential attenuation but i have not heard of monte carlo simulation
+
+
    **AI:** At its core, this project is about watching a **macroscopic physics law emerge from individual random events**.
 
    Since you already understand **exponential attenuation** ($I = I_0 e^{-\mu x}$), you already know the big-picture answer: as you make a shield thicker ($x$) or use a material with a higher attenuation coefficient ($\mu$), the fraction of uncollided radiation making it through drops exponentially.
@@ -65,7 +67,7 @@
    3. **Comparing Randomness to the Formula:** After running all particles, you check what fraction made it through. Because it uses random sampling, running 200 particles gives a noisy, bumpy estimate, while running 100,000 particles settles closely onto the smooth $e^{-\mu x}$ curve. You can also check benchmarks like the **half-value layer** (the thickness where roughly half the beam is stopped).
    4. **Exploring "What-If" Scenarios:** Once the model runs, you can test questions like: *How much thicker does concrete need to be than lead to give similar shielding? How much does statistical noise shrink if I test 10 times as many particles?*
 
-2. **Me:** I need your help with the ten minute video, how should i direct it
+3. **Me:** I need your help with the ten minute video, how should i direct it
    **Gemini:** With the December 31 deadline coming up in a few days, the easiest way to direct a solid 10-minute video is to **record your screen and talk through your actual project in order**—no fancy editing, no memorized script, just walking a classmate or grader through what you built.
 
    Think of the video as 5 short chapters:
