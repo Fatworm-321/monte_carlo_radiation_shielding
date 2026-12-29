@@ -68,6 +68,8 @@
    4. **Exploring "What-If" Scenarios:** Once the model runs, you can test questions like: *How much thicker does concrete need to be than lead to give similar shielding? How much does statistical noise shrink if I test 10 times as many particles?*
 
 3. **Me:** I need your help with the ten minute video, how should i direct it
+
+
    **Gemini:** With the December 31 deadline coming up in a few days, the easiest way to direct a solid 10-minute video is to **record your screen and talk through your actual project in order**—no fancy editing, no memorized script, just walking a classmate or grader through what you built.
 
    Think of the video as 5 short chapters:
