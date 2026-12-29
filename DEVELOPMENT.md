@@ -1,0 +1,11 @@
+# Development Log (`DEVELOPMENT.md`)
+
+## 1. Development Process and Problem Solving
+* **Idea & Inspiration:** Inspired by a university class I took during high school at **KU Leuven** in Belgium, I wanted to build a project around nuclear radiation attenuation. Because I was unsure what kind of project would be useful and realistic for my programming skill level, I shaped it around Monte Carlo particle simulation rather than only evaluating a static formula.
+* **Core Simulation & Numerical Edge Cases:** I structured `simulate_shielding()` around exponential free-path sampling ($s = -\ln(u)/\mu$) over user-chosen thickness values (`np.linspace(min_x, max_x, steps)`). To prevent `np.log(0)` when `u` is near `0`, uniform samples are clipped to `[1e-15, 1.0]`, and simulated transmission (`np.mean(step_lengths > x)`) and standard error ($\sqrt{p(1 - p)/N}$) are compared against analytical transmission ($e^{-\mu x}$), analytical attenuation ($1 - e^{-\mu x}$), and Half-Value Layer ($\ln(2)/\mu$).
+* **Inputs & Plotting Choices:** I used `get_user_inputs()` to support preset materials (`lead`, `concrete`, `water`, `aluminum`), custom $\mu$ overrides, and thickness sweep parameters (`min_x`, `max_x`, `steps`), raising a `ValueError` if an unknown material is given without a custom $\mu$. For visualization, I kept two separate `plt` windows instead of `ax` subplots so each graph is easy to inspect.
+
+## 2. Original Contributions and Enhancements
+* **Interactive Shielding & Sweep Setup:** Combined built-in material presets with optional custom $\mu$ entry and user-defined `min_x`, `max_x`, and `steps` so users can test different materials and thickness ranges in one run.
+* **Dual-Graph Comparison:** Paired a transmission-vs.-thickness plot (with error bars and an $\text{HVL}$ marker) with an attenuation-breakdown plot comparing simulated and analytical transmitted and attenuated fractions.
+* **Sources & References:** KU Leuven high-school university course inspiration, radiation attenuation and Monte Carlo simulation references (such as Knoll; Landau & Binder), and NumPy / Matplotlib documentation.
