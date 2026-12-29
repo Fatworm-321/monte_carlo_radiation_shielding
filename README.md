@@ -72,14 +72,14 @@ The script generates two separate `plt` figures:
 ---
 
 ## 5. Code Architecture
-- **`MATERIALS` (dictionary):** Stores the built-in linear attenuation coefficients ($\text{cm}^{-1}$) for `"lead"`, `"concrete"`, `"water"`, and `"aluminum"`.
-- **`get_user_inputs()`:** Uses `input()` to collect `material`, optional `custom_mu_input`, `min_x`, `max_x`, and `steps`. Raises a `ValueError` if no custom $\mu$ is provided and the material is not in `MATERIALS`. Returns `(label, mu, min_x, max_x, steps)`.
-- **`simulate_shielding(label, mu, min_x, max_x, steps, n_particles=10_000, seed=42)`:**
-  - Creates a reproducible NumPy generator (`rng = np.random.default_rng(seed)`) and thickness array (`x_vals = np.linspace(min_x, max_x, steps)`).
-  - Loops over each thickness `x` in `x_vals`: draws uniform numbers `u`, clips them to `[1e-15, 1.0]` to avoid `np.log(0)`, calculates free-path step lengths `step_lengths = -np.log(u) / mu`, and computes `p = np.mean(step_lengths > x)` and standard error `np.sqrt(p * (1.0 - p) / n_particles)`.
-  - Computes `mc_attenuated = 1.0 - mc_transmitted`, `ana_transmitted = np.exp(-mu * x_vals)`, `ana_attenuated = 1.0 - ana_transmitted`, and `hvl = np.log(2.0) / mu`.
-  - Creates and displays both figures using `plt.figure(...)`, `plt.errorbar(...)`, `plt.plot(...)`, `plt.axvline(...)`, and `plt.show()`.
-- **`if __name__ == "__main__":`:** Runs `get_user_inputs()` and passes the returned values into `simulate_shielding()`.
+* **`MATERIALS` (dictionary):** Stores the built-in linear attenuation coefficients ($\mu$, in $\text{cm}^{-1}$) for `"lead"`, `"concrete"`, `"water"`, and `"aluminum"`.
+* **`get_user_inputs()`:** Collects user parameters via `input()` for the shielding material, optional custom $\mu$ override, and thickness sweep (`min_x`, `max_x`, `steps`), raising a `ValueError` if an unknown material is entered without a custom $\mu$.
+* **`simulate_shielding(label, mu, min_x, max_x, steps, n_particles=10_000, seed=42)`:** Implements the theoretical equations from Section 2:
+  * Generates thickness values $x$ (`np.linspace`) and uniform random numbers $u \in (0, 1)$ clipped to `[1e-15, 1.0]` to prevent `np.log(0)`.
+  * Computes particle free-path distances $s = -\ln(u)/\mu$ (`step_lengths = -np.log(u) / mu`).
+  * Calculates the simulated transmitted fraction $p = \frac{1}{N}\sum \mathbf{1}(s_i > x)$, attenuated fraction $1 - p$, and standard error $\text{SE} = \sqrt{p(1 - p)/N}$.
+  * Computes analytical curves $e^{-\mu x}$ and $1 - e^{-\mu x}$ along with $\text{HVL} = \ln(2)/\mu$, then plots both figures with `Matplotlib`.
+* **`if __name__ == "__main__":`:** Runs `get_user_inputs()` and passes the parameters into `simulate_shielding()`.
 
 ---
 
