@@ -8,4 +8,4 @@
 ## 2. Original Contributions and Enhancements
 * **Interactive Shielding & Sweep Setup:** Combined built-in material presets with optional custom $\mu$ entry and user-defined `min_x`, `max_x`, and `steps` so users can test different materials and thickness ranges in one run.
 * **Dual-Graph Comparison:** Paired a transmission-vs.-thickness plot (with error bars and an $\text{HVL}$ marker) with an attenuation-breakdown plot comparing simulated and analytical transmitted and attenuated fractions.
-* **Sources & References:** KU Leuven high-school university course inspiration, radiation attenuation and Monte Carlo simulation references (such as Knoll; Landau & Binder), and NumPy / Matplotlib documentation.
+* **Sources & References:** KU Leuven high-school university course inspiration(main focus of course was application of nuclear physics to medicine), radiation attenuation and Monte Carlo simulation references (such as Knoll; Landau & Binder), and NumPy / Matplotlib documentation.
